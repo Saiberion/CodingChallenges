@@ -370,6 +370,24 @@ namespace CodingChallenges
                     new AdventOfCode.Year2025.Challenge12() { Enabled = true }
                 }
             },
+            {
+                "AdventOfCode Year2026",
+                new List<Challenge>()
+                {
+                    new AdventOfCode.Year2026.Challenge01() { Enabled = true },
+                    new AdventOfCode.Year2026.Challenge02() { Enabled = false },
+                    new AdventOfCode.Year2026.Challenge03() { Enabled = false },
+                    new AdventOfCode.Year2026.Challenge04() { Enabled = false },
+                    new AdventOfCode.Year2026.Challenge05() { Enabled = false },
+                    new AdventOfCode.Year2026.Challenge06() { Enabled = false },
+                    new AdventOfCode.Year2026.Challenge07() { Enabled = false },
+                    new AdventOfCode.Year2026.Challenge08() { Enabled = false },
+                    new AdventOfCode.Year2026.Challenge09() { Enabled = false },
+                    new AdventOfCode.Year2026.Challenge10() { Enabled = false },
+                    new AdventOfCode.Year2026.Challenge11() { Enabled = false },
+                    new AdventOfCode.Year2026.Challenge12() { Enabled = false }
+                }
+            },
         };
 
         public FormSolverUI()
