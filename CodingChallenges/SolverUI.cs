@@ -376,7 +376,7 @@ namespace CodingChallenges
                 {
                     new AdventOfCode.Year2026.Challenge01() { Enabled = true },
                     new AdventOfCode.Year2026.Challenge02() { Enabled = true },
-                    new AdventOfCode.Year2026.Challenge03() { Enabled = false },
+                    new AdventOfCode.Year2026.Challenge03() { Enabled = true },
                     new AdventOfCode.Year2026.Challenge04() { Enabled = false },
                     new AdventOfCode.Year2026.Challenge05() { Enabled = false },
                     new AdventOfCode.Year2026.Challenge06() { Enabled = false },
