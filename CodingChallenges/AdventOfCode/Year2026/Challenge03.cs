@@ -7,19 +7,20 @@ namespace CodingChallenges.AdventOfCode.Year2026
 {
     public class Challenge03 : Challenge
     {
-        private bool isSquare(char[,] forest, int x, int y, int size)
+        private char[,] forest;
+        private bool IsSquare(int x, int y, int size)
         {
             return forest[x, y] == '#' && forest[x + size, y] == '#' && forest[x, y + size] == '#' && forest[x + size, y + size] == '#';
         }
 
-        private int countSquares(char[,] forest, int x, int y)
+        private int CountSquares(int x, int y)
         {
             int maxSquareSize = Math.Min(forest.GetLength(0) - x, forest.GetLength(1) - y);
             int squares = 0;
 
             for (int nextx = x + 1; nextx < (x + maxSquareSize); nextx++)
             {
-                if (isSquare(forest, x, y, nextx - x))
+                if (IsSquare(x, y, nextx - x))
                 {
                     squares++;
                 }
@@ -29,7 +30,7 @@ namespace CodingChallenges.AdventOfCode.Year2026
 
         private void Solve(List<string> input)
         {
-            char[,] forest = new char[input[0].Length, input.Count];
+            forest = new char[input[0].Length, input.Count];
             int squares = 0;
             for (int l = 0; l < input.Count; l++)
             {
@@ -43,7 +44,7 @@ namespace CodingChallenges.AdventOfCode.Year2026
             {
                 for (int x = 0; x < forest.GetLength(0); x++)
                 {
-                     squares += countSquares(forest, x, y);
+                     squares += CountSquares(x, y);
                 }
             }
 
