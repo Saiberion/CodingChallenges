@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ChallengeInput>
-  <TestData></TestData>
-  <PuzzleData></PuzzleData>
+  <TestData>Seed: abcde
+Password start: 60
+Password length: 8</TestData>
+  <PuzzleData>Seed: hqrnpjkg
+Password start: 1244
+Password length: 16
+</PuzzleData>
 </ChallengeInput>
