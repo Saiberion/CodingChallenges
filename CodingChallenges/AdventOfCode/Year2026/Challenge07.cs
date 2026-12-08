@@ -13,16 +13,21 @@ namespace CodingChallenges.AdventOfCode.Year2026
             public int Y;
             public int PositionType;
             public string[] locationNames;
+            public string Name;
         }
 
         public override void Solve()
         {
-            Dictionary<string, List<Location>> locationList = [];
+            List<Location> locationList = [];
+            List<Location> locationRescan = [];
+            Dictionary<string, Location> knownLocations = [];
+            string searchLocation = "SHOVEL";
 
             foreach (string line in Input)
             {
                 string[] splitted = line.Split([' ', ','],  StringSplitOptions.RemoveEmptyEntries);
                 Location loc = new();
+                loc.Name = splitted[0];
                 if (splitted.Length == 5)
                 {
                     // absolute location
@@ -43,91 +48,102 @@ namespace CodingChallenges.AdventOfCode.Year2026
                     loc.PositionType = 2;
                     loc.locationNames = [splitted[5]];
                 }
-
-
-
-                if (!locationList.TryAdd(splitted[0], [loc]))
-                {
-                    locationList[splitted[0]].Add(loc);
-                }
+                locationList.Add(loc);
             }
 
             bool locationUpdated;
             do
             {
                 locationUpdated = false;
-                foreach (var kvp in locationList)
+                foreach (Location loc in locationList)
                 {
-                    if (kvp.Value.Count == 1)
+                    if (loc.PositionType == 0)
                     {
-                        Location l = kvp.Value[0];
-                        if (l.PositionType == 2)
+                        if (!knownLocations.TryAdd(loc.Name, loc))
                         {
-                            List<Location> locRel;
-                            if (locationList.TryGetValue(l.locationNames[0], out locRel) && (locRel.Count == 1) && (locRel[0].PositionType == 0))
-                            {
-                                l.X += locRel[0].X;
-                                l.Y += locRel[0].Y;
-                                l.PositionType = 0;
-                                locationUpdated = true;
-                            }
-                        }
-                        else if (l.PositionType == 1)
-                        {
-                            List<Location> n1, n2;
-                            if ((locationList.TryGetValue(l.locationNames[0], out n1) && (n1.Count == 1) && (n1[0].PositionType == 0)) && (locationList.TryGetValue(l.locationNames[1], out n2) && (n2.Count == 1) && (n2[0].PositionType == 0)))
-                            {
-                                l.X = (n2[0].X - n1[0].X) / 2 + n1[0].X;
-                                l.Y = (n2[0].Y - n1[0].Y) / 2 + n1[0].Y;
-                                l.PositionType = 0;
-                                locationUpdated = true;
-                            }
+                            throw new Exception("Location already existing");
                         }
                     }
-                    else
+                    else if (loc.PositionType == 1)
                     {
-                        List<Location> workList = new(kvp.Value);
-                        bool hasAbsolute = false;
-                        Location locAbs = new();
-                        foreach(Location w in workList)
+                        Location? locN1, locN2;
+
+                        if (knownLocations.TryGetValue(loc.locationNames[0], out locN1) && (locN1 != null) && (locN1.PositionType == 0) &&
+                            knownLocations.TryGetValue(loc.locationNames[1], out locN2) && (locN2 != null) && (locN2.PositionType == 0))
                         {
-                            if (w.PositionType == 0)
+                            loc.X = (locN2.X - locN1.X) / 2 + locN1.X;
+                            loc.Y = (locN2.Y - locN1.Y) / 2 + locN1.Y;
+                            loc.PositionType = 0;
+                            
+                            if (!knownLocations.TryAdd(loc.Name, loc))
                             {
-                                hasAbsolute = true;
-                                locAbs = w;
-                                break;
-                            }   
+                                throw new Exception("Location already existing");
+                            }
                         }
-                        if (hasAbsolute)
+                        else
                         {
-                            kvp.Value.Clear();
-                            kvp.Value.Add(locAbs);
-                            locationUpdated = true;
+                            locationRescan.Add(loc);
                         }
                     }
+                    else if (loc.PositionType == 2)
+                    {
+                        Location? locRel;
+                        if (knownLocations.TryGetValue(loc.locationNames[0], out locRel) && (locRel != null) && (locRel.PositionType == 0))
+                        {
+                            loc.X += locRel.X;
+                            loc.Y += locRel.Y;
+                            loc.PositionType = 0;
+                            
+                            if (!knownLocations.TryAdd(loc.Name, loc))
+                            {
+                                throw new Exception("Location already existing");
+                            }
+                        }
+                        else if (knownLocations.TryGetValue(loc.Name, out locRel) && (locRel != null) && (locRel.PositionType == 0))
+                        {
+                            loc.X += locRel.X;
+                            loc.Y += locRel.Y;
+                            loc.PositionType = 0;
+                            loc.Name = loc.locationNames[0];
+                            
+                            if (!knownLocations.TryAdd(loc.Name, loc))
+                            {
+                                throw new Exception("Location already existing");
+                            }
+                        }
+                        else
+                        {
+                            locationRescan.Add(loc);
+                        }
+                    }
+                    
                 }
 
-                if (!locationList.ContainsKey("X"))
-                {
-                    if (locationList["SHOVEL"][0].PositionType == 0)
+                locationList.Clear();
+                locationList.AddRange(locationRescan);
+                locationRescan.Clear();
+
+                //if (UseTestData)
+                //{
+                    if (knownLocations.ContainsKey("SHOVEL"))
                     {
                         break;
                     }
-                }
+                /*}
                 else
                 {
-                    if ((locationList["SHOVEL"][0].PositionType == 0) && (locationList["X"][0].PositionType == 0))
+                    if (knownLocations.ContainsKey("SHOVEL") && knownLocations.ContainsKey("X"))
                     {
                         break;
                     }
-                }
-            } while(locationUpdated);
+                }*/
+            } while(true);
 
-            Part1Solution = $"{locationList["SHOVEL"][0].X},{locationList["SHOVEL"][0].Y}";
+            Part1Solution = $"{knownLocations["SHOVEL"].X},{knownLocations["SHOVEL"].Y}";
 
-            if (locationList.ContainsKey("X"))
+            if (knownLocations.ContainsKey("X"))
             {
-                Part2Solution = $"{locationList["X"][0].X},{locationList["X"][0].Y}";
+                Part2Solution = $"{knownLocations["X"].X},{knownLocations["X"].Y}";
             }
             else
             {
