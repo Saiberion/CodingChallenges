@@ -9,57 +9,71 @@ namespace CodingChallenges.AdventOfCode.Year2026
     {
         public override void Solve()
         {
-            long acc = 2026;
+            long acc;
+            long idPart1 = 0;
+            long countPart2 = 0;
 
-            for (int i = 0; i < Input.Count; i++)
+            for (long locID = int.MinValue; locID <= int.MaxValue; locID++)
             {
-                string[] splitted = Input[i].Split([' '], StringSplitOptions.RemoveEmptyEntries);
-                
-                bool condition = false;
-                if (splitted.Length > 5)
+                acc = locID;
+                for (int i = 0; i < Input.Count; i++)
                 {
-                    // check condition first
-                    long compareValue = long.Parse(splitted[8]);
+                    string[] splitted = Input[i].Split([' '], StringSplitOptions.RemoveEmptyEntries);
                     
-                    if (splitted[7].Equals("<"))
+                    bool condition = false;
+                    if (splitted.Length > 5)
                     {
-                        if (acc < compareValue)
+                        // check condition first
+                        long compareValue = long.Parse(splitted[8]);
+                        
+                        if (splitted[7].Equals("<"))
                         {
-                            condition = true;
+                            if (acc < compareValue)
+                            {
+                                condition = true;
+                            }
+                        }
+                        else // if (splitted[7].Equals(">"))
+                        {
+                            if (acc > compareValue)
+                            {
+                                condition = true;
+                            }
                         }
                     }
-                    else // if (splitted[7].Equals(">"))
+                    else
                     {
-                        if (acc > compareValue)
-                        {
-                            condition = true;
-                        }
+                        condition = true;
                     }
-                }
-                else
-                {
-                    condition = true;
-                }
 
-                if (condition)
+                    if (condition)
+                    {
+                        long val;
+                        if (splitted[3].Equals("+"))
+                        {
+                            val = long.Parse(splitted[4]);
+                            acc += val;
+                        }
+                        else // if (splitted[3].Equals("-"))
+                        {
+                            val = long.Parse(splitted[2]);
+                            acc = val - acc;
+                        }
+                    }
+                }
+                if (locID == 2026)
                 {
-                    long val;
-                    if (splitted[3].Equals("+"))
-                    {
-                        val = long.Parse(splitted[4]);
-                        acc += val;
-                    }
-                    else // if (splitted[3].Equals("-"))
-                    {
-                        val = long.Parse(splitted[2]);
-                        acc = val - acc;
-                    }
+                    idPart1 = acc;
+                }
+                if (acc == 2026)
+                {
+                    countPart2++;
                 }
             }
 
-            Part1Solution = acc.ToString();
+            Part1Solution = idPart1.ToString();
 
-            Part2Solution = "TBD";
+            Part2Solution = countPart2.ToString();
         }
     }
 }
